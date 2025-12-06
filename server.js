@@ -17,11 +17,20 @@ app.use(express.urlencoded({ extended: false }));  // Parse form data
 app.use(express.static(path.join(__dirname, 'public')));  // Serve static files
 
 // Configure session middleware (for login sessions)
+// app.use(session({
+//   secret: 'CHANGE_THIS_SECRET',       // Session secret (change in production)
+//   resave: false,
+//   saveUninitialized: false
+// }));
+
+
 app.use(session({
-  secret: 'CHANGE_THIS_SECRET',       // Session secret (change in production)
+  secret: process.env.SESSION_SECRET || 'CHANGE_THIS_SECRET',
   resave: false,
   saveUninitialized: false
 }));
+
+
 // Initialize Passport and sessions:contentReference[oaicite:2]{index=2}
 app.use(passport.initialize());
 app.use(passport.session());

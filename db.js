@@ -3,7 +3,8 @@ const sqlite3 = require('sqlite3').verbose();
 const { Client } = require('pg');
 
 // Determine environment
-const isProduction = process.env.NODE_ENV === 'production';
+//const isProduction = process.env.NODE_ENV === 'production';
+const isProduction = !!process.env.DATABASE_URL;
 
 // Initialize database connection based on environment
 let db;
